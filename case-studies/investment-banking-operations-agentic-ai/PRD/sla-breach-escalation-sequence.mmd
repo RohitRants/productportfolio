@@ -1,0 +1,122 @@
+sequenceDiagram
+    autonumber
+    actor A as Assigned Operations Analyst
+    participant W as Exception Workbench
+    participant S as SLA and Cutoff Monitor
+    actor TL as Operations Team Lead
+    actor DM as Operations Duty Manager
+    actor OC as Existing Offline Contingency
+
+    Note over W,S: Demo policy only. Staffed-time ack targets: P1 10m, P2 30m, P3 2h, P4 1 staffed day. Review targets: P1 15m, P2 60m, P3 4h or before cutoff, P4 2 staffed days. Cutoff clock is continuous.
+
+    W->>S: Case assigned, provide current priority, SLA targets, cutoff data
+    S->>W: Start analyst acknowledgement timer
+    W-->>A: Assignment alert with priority, deadline, cutoff context, evidence link
+
+    par Cutoff and priority monitoring (runs independently)
+        loop Until case closure or manual disposition
+            S->>S: Recalculate continuous time-to-cutoff and configured overrides
+            alt Cutoff crosses into more urgent band or valid risk override applies
+                S->>W: Raise priority, recompute applicable response deadlines
+                W-->>A: Priority-change alert
+                opt Case enters P1 or escalation is already active
+                    W-->>TL: Priority/escalation alert with case link
+                end
+                opt Duty Manager is active escalation recipient
+                    W-->>DM: Updated priority and cutoff context
+                end
+                Note over W,S: Auto-escalate only. Never auto-downgrade, analyst confirmation and reason required. A tighter target must not extend an existing deadline.
+            else No more urgent band entered
+                S->>S: Keep current cutoff/exposure-based priority
+            end
+        end
+    and Analyst acknowledgement checkpoint
+        alt Analyst acknowledges before acknowledgement SLA expires
+            A->>W: Accept ownership
+            W->>S: Stop acknowledgement timer, start review-start timer
+            S->>W: Review deadline based on current priority
+            opt Review remains unstarted at 50% of review SLA
+                W-->>A: One review reminder, timer unchanged
+            end
+            alt Analyst starts substantive review before deadline
+                A->>W: Open evidence and start review
+                W->>S: Stop review-start timer
+                W->>W: Continue triage and resolution workflow
+            else Review-start SLA expires
+                S->>W: Mark review-start SLA breached
+                W-->>A: Breach alert
+                W-->>TL: Immediate escalation alert
+                W->>S: Start team-lead acknowledgement timer
+                Note over W,TL: SLA breach creates an escalation flag, it does not by itself change priority.
+                opt Team lead has not acknowledged at 50% of target
+                    W-->>TL: One reminder, timer unchanged
+                end
+                alt Team lead acknowledges before target expires
+                    TL->>W: Accept escalation in workbench
+                    W->>S: Stop team-lead acknowledgement timer
+                    TL->>W: Record owner/action or handoff
+                else Team-lead acknowledgement target expires
+                    S->>W: Mark team-lead acknowledgement SLA breached
+                    W-->>A: Escalation advanced notification
+                    W-->>TL: Breach/repeat notification
+                    W-->>DM: Immediate next-level alert with breach history and secure case link
+                    W->>S: Start duty-manager acknowledgement timer using current tier target
+                    opt Duty Manager has not acknowledged at 50% of target
+                        W-->>DM: One reminder, timer unchanged
+                    end
+                    alt Duty Manager acknowledges before target expires
+                        DM->>W: Accept escalation in workbench
+                        W->>S: Stop duty-manager acknowledgement timer
+                        DM->>W: Record owner/action or handoff
+                    else Duty-manager acknowledgement target expires
+                        S->>W: Mark duty-manager acknowledgement SLA breached
+                        W-->>DM: Repeat final-tier alert
+                        W-->>A: Keep case visibly escalated, show offline contingency required
+                        W-->>TL: Keep case visibly escalated, no new recipient tier
+                        W->>OC: Direct responsible staff to existing offline contingency
+                        Note over W,OC: Duty Manager is the final automated recipient. No additional role is notified by the MVP.
+                    end
+                end
+            end
+        else No analyst acknowledgement by acknowledgement deadline
+            opt Acknowledgement SLA remains open at 50% of target
+                W-->>A: One acknowledgement reminder, timer unchanged
+            end
+            S->>W: Mark acknowledgement SLA breached
+            W-->>A: Breach alert
+            W-->>TL: Immediate escalation alert
+            W->>S: Start team-lead acknowledgement timer
+            opt Team lead has not acknowledged at 50% of target
+                W-->>TL: One reminder, timer unchanged
+            end
+            alt Team lead acknowledges before target expires
+                TL->>W: Accept escalation in workbench
+                W->>S: Stop team-lead acknowledgement timer
+                TL->>W: Record owner/action or handoff
+            else Team-lead acknowledgement target expires
+                S->>W: Mark team-lead acknowledgement SLA breached
+                W-->>A: Escalation advanced notification
+                W-->>TL: Breach/repeat notification
+                W-->>DM: Immediate next-level alert with breach history and secure case link
+                W->>S: Start duty-manager acknowledgement timer using current tier target
+                opt Duty Manager has not acknowledged at 50% of target
+                    W-->>DM: One reminder, timer unchanged
+                end
+                alt Duty Manager acknowledges before target expires
+                    DM->>W: Accept escalation in workbench
+                    W->>S: Stop duty-manager acknowledgement timer
+                    DM->>W: Record owner/action or handoff
+                else Duty-manager acknowledgement target expires
+                    S->>W: Mark duty-manager acknowledgement SLA breached
+                    W-->>DM: Repeat final-tier alert
+                    W-->>A: Keep case visibly escalated, show offline contingency required
+                    W-->>TL: Keep case visibly escalated, no new recipient tier
+                    W->>OC: Direct responsible staff to existing offline contingency
+                    Note over W,OC: Duty Manager is the final automated recipient. No additional role is notified by the MVP.
+                end
+            end
+        end
+    end
+
+    Note over A,DM: Acknowledgement is explicit acceptance in the workbench, not opening a notification. It stops only that recipient's acknowledgement timer, it does not resolve the case, erase prior breaches, authorize external messaging, or alter trade/settlement data.
+    Note over W,S: Every timer, reminder, alert, escalation, acknowledgement, priority change, handoff, and offline-contingency flag is audited. Final case resolution still requires authoritative operational closure.

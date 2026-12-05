@@ -1,0 +1,20 @@
+flowchart LR
+    UI[Operations Workbench] --> WF[Case and SLA Workflow Service]
+    TIMER[SLA Deadline Evaluator] --> WF
+    WF -->|Atomic state plus outbox transaction| DB[(PostgreSQL workflow database)]
+    DB --> SLA[Case and SLA state]
+    DB --> EVT[Notification event outbox]
+    DB --> DEL[Recipient and channel deliveries]
+    DB --> ATT[Append-only attempt history]
+    WORKER[Outbox dispatcher workers] -->|Claim due rows with lease and SKIP LOCKED| DB
+    WORKER --> ROUTER[Channel router and retry scheduler]
+    ROUTER --> WBAD[Workbench adapter]
+    ROUTER --> EMAILAD[Secure email adapter]
+    WBAD --> WBSTORE[Workbench notification store]
+    EMAILAD --> ESP[Enterprise email provider]
+    WBSTORE --> USERS[Authorized operations users]
+    ESP --> USERS
+    WORKER --> MON[Metrics and delivery monitoring]
+    DB -->|Persisted deadlines keep running across outages| TIMER
+    MON -. Workbench unavailable or channels exhausted .-> OFFLINE[Existing offline contingency]
+    OFFLINE --> DUTY[Operations Duty Manager]
