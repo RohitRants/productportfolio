@@ -1,4 +1,4 @@
-# Investment-Banking Operations Agentic AI — Initial Use-Case Report
+# Investment-Banking Operations Agentic AI
 
 ## Executive summary
 
