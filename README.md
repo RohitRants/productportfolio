@@ -23,7 +23,7 @@
 |---|---|---|
 | 1 | [GenAI in Pharma Business Development](./case-studies/pharma-gen-ai) | Pharmaceutical Industry - Business Development |
 | 2 | [Gen AI in Retail Inventory Management](./case-studies/retail-gen-ai) | Retail Industry - Inventory Management |
-| 3 | [Tech Risk Contract Processing](./case-studies/tech-risk-contract-processing/) | Investment Banking - Technology Risk | 
+
 
 ## Why these 3 industries
 
