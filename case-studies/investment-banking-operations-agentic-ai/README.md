@@ -18,7 +18,7 @@ The browser walkthrough uses synthetic cases, fixed text, and deterministic demo
 
 ## Try the synthetic walkthrough
 
-Use this link to access the [browser demo](./demo/demo.md) with static data. This runs on any browser for easy access and quick showcase to demonstrate the idea into a working prototype. A detailed HTML code of how this is achieved can be accessed here [browser walkthrough source](./demo/index.html) which presents three fictional cases: a supported confirmation mismatch, a low-evidence settlement fail held for manual review, and a settlement fail near an illustrative cutoff. It shows field comparisons, evidence references, the fixed evidence-quality score, analyst review, a draft-approval simulation, and a synthetic authoritative-closure event.
+Open the [synthetic browser walkthrough](./demo/demo.md) to explore three fictional cases: a supported confirmation mismatch, a low-evidence settlement fail held for manual review, and a settlement fail near an illustrative cutoff. The [walkthrough source](./demo/index.html) shows the fixed evidence references, deterministic score and gates, analyst review, draft-approval simulation, and synthetic authoritative-closure event.
 
 To run it locally, download `demo/index.html` and open it in a browser, or serve this directory with a local static server:
 
@@ -40,13 +40,13 @@ Read [product decisions and validation plan](./PRODUCT_DECISIONS.md) for the pro
 
 ## How success would be evaluated
 
-The proposed primary outcome is median time from detected/received time to authoritative verified closure, measured separately by exception type and urgency. Supporting outcomes are analyst active handling time and straight-through resolution under the PRD definition. Baselines and targets are not supplied because workflow data and timestamp provenance have not been validated.
+The proposed primary outcome is median time from detected/received time to authoritative verified closure, measured separately by exception type and urgency. Supporting outcomes are analyst active handling time and the straight-through processing (STP) rate, as defined in the PRD. STP here allows for the required analyst triage confirmation and per-message approval; it does not mean “no human touch.” Baselines and targets are not supplied because workflow data and timestamp provenance have not been validated.
 
 The [synthetic evaluation set and worked scorecard](./evaluation/README.md) cover six fictional scenarios. They test score arithmetic, illustrative bands, out-of-scope and missing-evidence holds, and draft eligibility under hard-stop rules. They are not model results, user outcomes, or pilot evidence. The local scenario checker is `evaluation/check_synthetic_cases.py`.
 
-## Key trade-offs
+## My product decisions and trade-offs
 
-I chose narrow equities scope over broader post-trade coverage so the case can make field comparison, evidence provenance, and human review concrete. I chose analyst confirmation and per-message approval over autonomous resolution, accepting extra human steps to preserve operational authority. Cutoff proximity leads the illustrative urgency policy; exposure and client-impact signals may raise priority but cannot lower it. I would revisit these choices after user discovery and operations-reviewed case evaluation.
+These are product-design choices, not claims about a deployed workflow. The walkthrough implements only its deterministic rules and simulated approval/closure interactions; it does not implement the proposed AI layer or operational integrations.
 
 ## Technical deep dive
 
