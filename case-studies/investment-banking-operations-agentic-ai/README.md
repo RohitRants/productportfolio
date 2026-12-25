@@ -50,6 +50,8 @@ The PRD covers target users, intake, eligibility, triage, scoring, approvals, me
 - [Durable notification outbox design](./PRD/Durable%20Notification%20Outbox%20%E2%80%94%20Technical%20Architecture.md) and [diagram](./PRD/durable-outbox-architecture.png) ([Mermaid source](./PRD/durable-outbox-architecture.mmd))
 - [PostgreSQL reference schema](./PRD/durable-outbox-schema.sql)
 - [Simulated outbox worker](./PRD/outbox_worker.py), [worker guide](./PRD/Durable%20outbox%20worker%20%28simulated%20MVP%29.md), [dependencies](./PRD/requirements.txt), and [retry/idempotency tests](./PRD/test_retry_policy.py)
+- [One-page product decision record](./DECISION_RECORD.md)
+- [Acceptance criteria and failure scenarios](./PRD/acceptance-criteria.md)
 
 The outbox worker demonstrates simulated notification dispatch, leases, retry timing, attempt logging, and failure paths. It has no real email or workbench adapter. The existing tests cover retry calculations and delivery-key behavior; PostgreSQL integration and concurrency/recovery tests have not been run.
 
