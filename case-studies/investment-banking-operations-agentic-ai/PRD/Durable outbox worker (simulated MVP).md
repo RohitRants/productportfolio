@@ -25,7 +25,7 @@ Apply the schema before starting the worker. The worker does not create business
 
 - Multiple workers claim due rows using `FOR UPDATE SKIP LOCKED`; a random lease token fences stale workers. The default lease is 30 seconds and renews every 10 seconds.
 - Each delivery gets one initial attempt and retries at T+1, T+5, and T+15 minutes relative to its first attempt. Expired leases are recovered into that same schedule; after the final attempt they become terminal failures.
-- A workbench failure creates or expedites an idempotent secure-email delivery for the same event and recipient. Email is an alert-only fallback, not acknowledgement. A reported workbench-unavailable error durably flags offline contingency; exhaustion of both channels also flags it. An expired lease triggers email fallback, but is not by itself treated as proof that the workbench channel is unavailable.
+- A workbench failure creates or expedites an idempotent secure enterprise email delivery for the same event and recipient. The secure enterprise email is an alert-only fallback, not acknowledgement. A reported workbench-unavailable error durably flags offline contingency; exhaustion of both channels also flags it. An expired lease triggers secure enterprise email fallback, but is not by itself treated as proof that the workbench channel is unavailable..
 - Offline-contingency flags are durable operational markers only. They do not stop or reset SLA clocks, and notification delivery does not constitute human acknowledgement.
 - Attempt history is retained. Delivery is at-least-once: a provider acceptance followed by a worker crash can cause a duplicate on retry. The demo does not claim exactly-once delivery.
 
