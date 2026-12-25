@@ -69,7 +69,7 @@ Ask analysts, team leads, and control partners for examples rather than asking w
 
 ## Pilot measurement approach
 
-The primary proposed outcome is median time from detected/received time to authoritative verified closure, reported separately by exception type and urgency. Supporting measures are analyst active handling time and straight-through resolution under the PRD's stated definition. Before setting targets, verify timestamp provenance and eligibility rules, establish a comparable baseline, review sample quality, and account for external waiting time.
+The primary proposed outcome is median time from detected/received time to authoritative verified closure, reported separately by exception type and urgency. Supporting measures are analyst active handling time and the straight-through processing (STP) rate under the PRD's stated definition. STP includes the required analyst triage confirmation and per-message approval; it does not mean “no human touch.” Before setting targets, verify timestamp provenance and eligibility rules, establish a comparable baseline, review sample quality, and account for external waiting time.
 
 Diagnostic measures include classification and routing quality, manual-review and override reasons, material message-edit rate, backlog aging, and cutoff outcomes. Hard release guards include zero unauthorized outbound messages, zero agent-initiated operational changes, and complete audit records. A single efficiency metric cannot override a control failure.
 
