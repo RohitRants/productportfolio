@@ -21,8 +21,9 @@
 
 | # | Case Study | Domain |  
 |---|---|---|
-| 1 | [GenAI in Pharma Business Development](./case-studies/pharma-gen-ai) | Pharmaceutical Industry - Business Development |
+| 1 | [Gen AI in Pharma Business Development](./case-studies/pharma-gen-ai) | Pharmaceutical Industry - Business Development |
 | 2 | [Gen AI in Retail Inventory Management](./case-studies/retail-gen-ai) | Retail Industry - Inventory Management |
+| 3 | [Gen AI in Investment Banking](./case-studies/investment-banking-operations-agentic-ai) | Investment Banking - |
 
 
 ## Why these 3 industries
