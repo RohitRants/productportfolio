@@ -24,7 +24,7 @@ The proposed case record **requires a trade/reference ID, exception category, se
 
 The workflow uses deterministic checks for eligibility, required fields, explicit field comparisons, and configured cutoff calculations. AI may summarize the visible evidence, suggest a supported cause and next step, and draft text. The displayed confidence value is a provisional rules-based evidence-quality score—not a model probability—and its equal-weight rubric and bands require validation.
 
-### Human authority and hard controls
+## Human authority and hard controls
 
 1. The analyst confirms or corrects the proposed classification, priority, and next step before normal case progression.
 2. For every outbound message, the analyst selects the recipient and channel, reviews the draft, and explicitly approves it. The MVP does not send real messages.
@@ -44,7 +44,7 @@ The workflow uses deterministic checks for eligibility, required fields, explici
 
 This describes a proposed workflow, not a final autonomy decision. The above section of Human authority lists the handoff between human and agent with the controls in place.
 
-### Urgency, SLA, and notification policy
+## Urgency, SLA, and notification policy
 
 Cutoff proximity is the primary urgency signal. Validated exposure or client-impact signals may raise priority, but do not lower it. The PRD's P1–P4 thresholds and staffed-minute acknowledgement/review targets are **illustrative, configurable demo policy**; they are not validated bank, market, or settlement-utility SLAs. Priority can rise automatically under the configured rules; a downgrade requires analyst confirmation and a recorded reason.
 
