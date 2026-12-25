@@ -46,7 +46,11 @@ The [synthetic evaluation set and worked scorecard](./evaluation/README.md) cove
 
 ## My product decisions and trade-offs
 
-These are product-design choices, not claims about a deployed workflow. The walkthrough implements only its deterministic rules and simulated approval/closure interactions; it does not implement the proposed AI layer or operational integrations.
+- **Start narrow:** I chose equity settlement fails and trade-confirmation mismatches so the evidence, comparisons, and human-review boundary are concrete. This excludes other products and break types until user discovery supports expanding the scope.
+- **Keep operational authority with the analyst:** I require analyst triage confirmation and per-message approval, and I exclude autonomous changes to trades, settlement instructions, or funds. This adds human steps, but avoids treating an unvalidated prototype as an operational decision-maker.
+- **Let cutoff proximity lead urgency:** I use cutoff proximity as the first urgency signal, with validated impact signals able to raise urgency. The evidence score is a transparent heuristic; hard stops override it. The thresholds and weighting remain illustrative and need operations review.
+
+These are product-design choices, not claims about a deployed workflow. The walkthrough implements deterministic rules and simulated approval/closure interactions only; the proposed AI layer and operational integrations are not implemented. See [product decisions and validation plan](./PRODUCT_DECISIONS.md) for the detailed trade-offs, assumptions, and discovery questions.
 
 ## Technical deep dive
 
@@ -61,7 +65,7 @@ The PRD covers target users, intake, eligibility, triage, scoring, approvals, me
 - [One-page product decision record](./DECISION_RECORD.md)
 - [Acceptance criteria and failure scenarios](./PRD/acceptance-criteria.md)
 
-The outbox worker demonstrates simulated notification dispatch, leases, retry timing, attempt logging, and failure paths. It has no real email or workbench adapter. The existing tests cover retry calculations and delivery-key behavior; PostgreSQL integration and concurrency/recovery tests have not been run.
+The outbox worker demonstrates simulated notification dispatch, leases, retry timing, attempt logging, and failure paths. It has no real secure enterprise email or workbench adapter. The unit tests cover retry deadlines and delivery-key behavior, plus two mocked routing checks: a workbench failure invokes secure enterprise email fallback, and an unavailable workbench also triggers the offline-contingency path. From the `PRD/` directory, `python -m unittest -v test_retry_policy` passed all six tests during this review; `python -m py_compile outbox_worker.py` also succeeded. These tests do not verify PostgreSQL persistence, multi-worker concurrency, lease recovery, or provider ambiguity; no PostgreSQL integration test has been run.
 
 ## What I would validate next
 
