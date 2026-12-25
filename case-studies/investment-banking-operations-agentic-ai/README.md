@@ -8,8 +8,6 @@ The proposed case study is an **agentic AI workflow for post-trade exception tri
 
 The product opportunity is to reduce the manual effort and time needed to investigate, prioritize, route, and coordinate resolution of operational breaks—while retaining appropriate human control over consequential actions. The system should help operations teams move from detection to verified resolution; it should not be framed as an autonomous system that changes trade records, settlement instructions, or funds without authorization.
 
-This is a strong fit for the portfolio because it builds on the repo’s consistent themes—narrow scope, named human accountability, explicit guardrails, and measurable outcomes—while representing your stated expertise in **investment-banking operations and risk management**, rather than the current technology/vendor-risk case.
-
 ## Product in one minute
 
 Post-trade operations teams investigate settlement fails and trade-confirmation mismatches across fragmented evidence and deadlines. This use case proposes an agent-assisted workflow that validates intake, assembles and compares evidence, triages urgency, recommends next steps, drafts internal or external messages, and tracks escalation toward verified resolution.
@@ -84,7 +82,7 @@ The worker and dispatch previews are simulated-only; the worker has no real work
 
 ## What remains before a credible end-to-end demonstration or operational pilot - Shortcomings
 
-The repository now documents product rules, an end-to-end architecture/workflow diagram, and a notification/outbox reference implementation. **It does not yet provide a runnable end-to-end case-triage prototype or a reviewed evaluation dataset and results. Those are the next demonstrator artifacts; they should use synthetic cases and make the approval checkpoints visible.**
+The repository documents product rules, an end-to-end architecture/workflow diagram, and a notification/outbox reference implementation. **It does not yet provide a runnable end-to-end case-triage prototype or a reviewed evaluation dataset and results. Those are the next demonstrator artifacts; they should use synthetic cases and make the approval checkpoints visible.**
 
 Before any operational pilot, validate the evidence sources and freshness rules, authoritative closure source, cutoff calendar and staffed-operations calendar, exposure/client-impact thresholds, triage cause taxonomy and score bands, permitted next-step catalogue, escalation ownership by exception type, and baseline data. Production use would also require institution-approved integrations, security and records review, resilience testing, monitoring, and operational runbooks. No production integration or outcome claim is made here.
 
