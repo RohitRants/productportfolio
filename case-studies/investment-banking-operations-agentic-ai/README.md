@@ -8,6 +8,14 @@ Equity post-trade operations analysts may spend avoidable time assembling eviden
 
 The case study explores whether a bounded AI-assisted workflow can make evidence and next steps easier to review for two initial exception types: equity settlement fails and trade-confirmation mismatches.
 
+## The solution in one minute
+
+This case study explores a bounded workflow for two equity post-trade exception types: settlement fails and trade-confirmation mismatches. It brings case fields and evidence references together, applies deterministic eligibility and comparison checks, and helps an analyst review the proposed priority and next step.
+
+The control boundary is deliberate: the analyst confirms or holds triage; a message remains a draft until the analyst approves it; approval is simulated and does not send; and a case closes only after an authoritative status event. The system does not change trades, settlement instructions, or funds.
+
+The browser walkthrough uses synthetic cases, fixed text, and deterministic demo rules. AI summarization, classification, and drafting are proposed capabilities—not implemented model behavior. This is a product hypothesis and prototype, not evidence of validated user need or production performance.
+
 ## Try the synthetic walkthrough
 
 Use this link to access the [browser demo](./demo/demo.md) with static data. This runs on any browser for easy access and quick showcase to demonstrate the idea into a working prototype. A detailed HTML code of how this is achieved can be accessed here [browser walkthrough source](./demo/index.html) which presents three fictional cases: a supported confirmation mismatch, a low-evidence settlement fail held for manual review, and a settlement fail near an illustrative cutoff. It shows field comparisons, evidence references, the fixed evidence-quality score, analyst review, a draft-approval simulation, and a synthetic authoritative-closure event.
