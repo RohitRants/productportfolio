@@ -23,7 +23,7 @@
 |---|---|---|
 | 1 | [Gen AI in Pharma Business Development](./case-studies/pharma-gen-ai) | Pharmaceutical Industry - Business Development |
 | 2 | [Gen AI in Retail Inventory Management](./case-studies/retail-gen-ai) | Retail Industry - Inventory Management |
-| 3 | [Gen AI in Investment Banking](./case-studies/investment-banking-operations-agentic-ai) | Investment Banking - |
+| 3 | [Gen AI in Investment Banking](./case-studies/investment-banking-operations-agentic-ai) | Investment Banking - Settlement fails and trade-confirmation mismatches |
 
 
 ## Why these 3 industries
