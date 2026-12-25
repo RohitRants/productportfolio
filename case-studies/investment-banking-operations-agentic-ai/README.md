@@ -10,7 +10,7 @@ The case study explores whether a bounded AI-assisted workflow can make evidence
 
 ## Try the synthetic walkthrough
 
-The [browser walkthrough source](./demo/index.html) presents three fictional cases: a supported confirmation mismatch, a low-evidence settlement fail held for manual review, and a settlement fail near an illustrative cutoff. It shows field comparisons, evidence references, the fixed evidence-quality score, analyst review, a draft-approval simulation, and a synthetic authoritative-closure event.
+Use this link to access the [browser agent](./demo/demo.md) with static data. This runs on any bowser for easy access and quick showcase to demonstrate the idea into a working prototype. A detailed HTML code of how this is achieved can be accessed here [browser walkthrough source](./demo/index.html) which presents three fictional cases: a supported confirmation mismatch, a low-evidence settlement fail held for manual review, and a settlement fail near an illustrative cutoff. It shows field comparisons, evidence references, the fixed evidence-quality score, analyst review, a draft-approval simulation, and a synthetic authoritative-closure event.
 
 To run it locally, download `demo/index.html` and open it in a browser, or serve this directory with a local static server:
 
