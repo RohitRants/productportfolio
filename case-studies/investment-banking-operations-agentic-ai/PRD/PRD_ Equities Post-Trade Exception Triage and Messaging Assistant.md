@@ -463,3 +463,82 @@ The following items do not block the bounded interview MVP, but must be resolved
 - Validate durable outbox availability, channel delivery-status semantics, offline-contingency runbooks, and recovery/replay behavior in the institution’s environment. The notification failure policy and terminal automated recipient are defined here; production ownership and operating procedures still require approval.
 - Confirm handling rules for duplicates, amended trades, cancellations, partial settlements, and market holidays.
 - Before any pilot, complete institution-approved integration, security, records-retention, resilience, monitoring, and operational-readiness reviews.
+
+## Priority 1 policy clarifications — illustrative demo rules
+
+These clarifications resolve open demo-policy questions in this PRD. They are proposed rules for the interview demonstrator, not institution-approved operating policy. If earlier wording conflicts with this section, use this section for the demonstrator. A real pilot requires Operations and control-partner approval.
+
+### Cutoff and staffed-response clocks
+
+The settlement-cutoff clock runs continuously in elapsed time. Analyst and escalation acknowledgement/review SLAs count only staffed-operations minutes on the case’s configured operations calendar and timezone.
+
+For synthetic examples only, use a configured calendar of Monday–Friday, 09:00–17:00 in the case’s operations timezone. Exclude only holidays present in the configured demo calendar. Do not infer a timezone or holiday from the browser, user location, or security identifier. If the timezone, staffed calendar, or relevant market holiday is missing or uncertain, mark the SLA/cutoff as unverified and route the case for operations review.
+
+A P3/P4 staffed-time SLA accumulates only during configured staffed windows. Its due time is the end of the staffed-minute duration on that calendar. A verified cutoff remains a continuous timestamp and may occur outside staffed hours.
+
+If a verified cutoff will occur before the next staffed window, keep the cutoff clock running, raise urgency under the configured cutoff policy, and flag the case for the existing offline/on-call contingency. Do not claim a staffed response target can be met while the team is unavailable. Do not invent an on-call recipient if no approved routing configuration exists.
+
+### Priority increases and active SLAs
+
+A priority increase does not restart an acknowledgement or review clock and never extends its existing deadline. Recalculate the target from the original milestone start using the new priority’s staffed-minute target. Set the active deadline to the earlier of the existing deadline and the recalculated deadline:
+
+`new_due_at = min(existing_due_at, staffed_time_add(milestone_started_at, new_priority_target))`
+
+If the recalculated deadline has already passed, record the breach immediately and start the applicable escalation. A priority downgrade requires analyst confirmation and a recorded reason. It does not erase a previous breach or extend an active deadline.
+
+The cutoff clock and internal response clocks remain separate. A cutoff-driven priority change affects urgency and response expectations; it does not authorize an external message or operational change.
+
+### Missing or unverifiable cutoff
+
+Display `P2 — High (unverified)` as a temporary queue-management default when the cutoff cannot be verified. This is not a statement that the case’s true risk is P2.
+
+The case remains in manual review. Do not generate a normal resolution recommendation or an external-message draft until an analyst verifies the cutoff and the evidence needed for the proposed action. Internal acknowledgement and review clocks still run under the temporary P2 target. If available authoritative evidence shows that a cutoff has passed and the case is still actionable, provisionally raise it to P1 and require analyst review.
+
+### Deferred trade lifecycle cases
+
+The following cases do not enter normal automated resolution in this demonstrator. Flag them and route them for manual review:
+
+- Possible duplicate cases: show the matching reference and preserve both records. Do not auto-merge or suppress either case solely on a fuzzy match.
+- Amended or cancelled trades: preserve the original record and its audit history. Do not overwrite it. Require an authoritative amendment/cancellation event and analyst review before relinking or changing case status.
+- Partial settlements: show settled and remaining quantities separately when authoritative data is available. Keep the case open for the residual amount; do not mark it resolved based only on a partial event.
+- Market holidays or uncertain settlement calendars: require the configured authoritative market calendar. If it is missing or conflicts with the case data, hold for operations verification.
+- Cases past cutoff: raise urgency if still actionable. If actionability is uncertain or the case is no longer actionable, hold for an accountable human owner. Never auto-close because time has passed.
+
+These are safe demo boundaries, not final policy for a live processing environment.
+
+### Source authority, mismatches, and manual review
+
+A difference between records is not automatically a supported cause. A mismatch can proceed to analyst confirmation only when the records are traceable, the relevant field comparison is explicit, and the field-level source of authority is identified.
+
+If a material value is disputed and its authoritative source is unknown, classify the observed difference as an unresolved discrepancy, not as a confirmed cause. Raise urgency independently when cutoff rules require it, but withhold the normal resolution recommendation and any external-message draft until the analyst verifies the source. The evidence-quality total cannot override this hard stop.
+
+### Evidence-quality score rules
+
+The score is a deterministic evidence-quality heuristic from 0 to 100. It is not a probability of correctness, model confidence, or permission to act. The language model does not calculate or modify it. Sum four equally weighted checks, each scored 0, 15, or 25:
+
+| Component | 25 points | 15 points | 0 points |
+|---|---|---|---|
+| Required-field completeness | All nine required case fields are present, valid, and category-appropriate. | Exactly one non-critical required field is missing or invalid. | A critical field is missing/invalid, or two or more non-critical fields are missing/invalid. Critical fields are reference ID, exception category, security identifier, intended settlement date, and detected/received timestamp. |
+| Source reliability | Every material fact has a traceable source ID, source timestamp, and configured source-to-field authority. | Sources are traceable, but field-level authority for one material value is not established. | A material source is absent, untraceable, or not an approved source for the field. |
+| Cross-record agreement / bounded discrepancy | Relevant records agree, or a supported in-scope mismatch is explicitly bounded and the authoritative value is known. | The discrepant values and source references are visible, but authority for a material value is unresolved. | Records cannot be compared, the conflict is unbounded, or source values cannot be tied to the same case/trade. |
+| Freshness | All relevant dynamic records are within the applicable freshness window, and static/reference data is effective for the trade date. | A non-decisive source is outside its preferred window while the authoritative source remains fresh. | A decisive source is stale/missing, or freshness cannot be established. |
+
+For this demo, dynamic settlement, instruction, and utility-status records are fresh for 15 minutes in P1/P2 and 60 minutes in P3/P4. Static/reference records must be effective for the relevant trade/settlement date and not superseded. If priority is unverified, do not assume the less restrictive window; hold for analyst verification. These thresholds are illustrative and must be calibrated with Operations before a pilot.
+
+Any missing critical field, unsupported exception type, stale/missing decisive source, unresolved material source-authority conflict, or unverified cutoff is a hard stop regardless of total score. A hard stop routes to manual review and blocks normal resolution recommendations and external-message drafts.
+
+| Score | Display band | Behavior |
+|---:|---|---|
+| 80–100 | High evidence quality | Show the proposed triage for analyst review; never auto-approve. |
+| 60–79 | Medium evidence quality | Show the evidence gaps and require analyst review; apply any hard stop independently. |
+| 0–59 | Low evidence quality | Withhold the normal resolution recommendation and route to manual review. |
+
+The UI must show each component, its points, and its reason. Never display only the total.
+
+### Message approval and post-approval responsibility
+
+The analyst selects the recipient and channel. Before approval, the workflow must verify that the selected recipient is eligible for the case and message type under the configured role/recipient allowlist. If the recipient is missing, unauthorized, or inconsistent with the case, block approval and show the reason.
+
+In this demonstrator, approval changes only the simulated draft state. No email, workbench notification, or counterparty message is sent. The analyst remains responsible for any later sending through an institution-approved process outside the demonstrator. An approval applies only to the exact reviewed draft; any material edit requires a new approval.
+
+A delivery attempt, delivery receipt, analyst note, or sent message is not proof of operational resolution. Closure requires an authoritative operational status event and a recorded source reference.
