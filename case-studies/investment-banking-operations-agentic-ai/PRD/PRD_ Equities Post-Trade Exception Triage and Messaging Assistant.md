@@ -37,7 +37,7 @@ Potential future entry points may include exception feeds from trade/settlement 
 A case is eligible for agent-assisted triage when all of the following are true:
 
 1. It is an **equity settlement fail** or **equity trade-confirmation mismatch** within the agreed MVP taxonomy.
-2. It has a usable unique trade or case reference ID.
+2. It has a usable trade/reference ID
 3. It contains enough information to assess urgency and, where relevant, compare records.
 4. It includes the minimum case fields below, or any missing category-specific information is explicitly identified and the case is held for manual review rather than treated as fully triageable.
 
@@ -52,6 +52,8 @@ A case is eligible for agent-assisted triage when all of the following are true:
 - Intended settlement date
 - Current status
 - Detected or received timestamp
+
+The trade/reference ID identifies the source business record; the case ID identifies the internal workflow record. They are distinct identifiers and must not be used interchangeably.
 
 The MVP should show missing or invalid required information to the analyst and explain why the case cannot proceed through normal agent-assisted triage. The agent must not silently infer missing facts.
 
