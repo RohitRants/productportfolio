@@ -43,7 +43,7 @@ A case is eligible for agent-assisted triage when all of the following are true:
 
 ### Minimum case fields
 
-- Trade or reference ID
+- Trade/reference ID (source business identifier)
 - Exception category
 - Security identifier
 - Counterparty
@@ -155,7 +155,7 @@ Record the evidence and source references shown to the analyst, the agent’s pr
 
 | Metric | Definition | Interpretation |
 |---|---|---|
-| **Straight-through resolution (STP) rate** | Eligible cases resolved without additional manual investigation or rework beyond required analyst triage confirmation and per-message approval, divided by all eligible cases | Measures workflow automation while acknowledging mandatory control checkpoints; it does not mean “no human touch” |
+| **Straight-through processing (STP) rate** | Eligible cases resolved without additional manual investigation or rework beyond required analyst triage confirmation and per-message approval, divided by all eligible cases | Measures workflow automation while acknowledging mandatory control checkpoints; it does not mean “no human touch” |
 | **Analyst handling time** | Active analyst touch time per case, excluding time waiting for counterparties, other teams, or settlement events | Measures reduction in manual effort; should not be confused with elapsed time to resolution |
 
 The eligible-case denominator and any exclusions must be explicit and consistently applied. Report the number and reasons for cases held for manual review so that STP cannot appear to improve simply because difficult cases were excluded without visibility.
