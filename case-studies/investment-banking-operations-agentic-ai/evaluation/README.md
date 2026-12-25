@@ -20,7 +20,7 @@ The score is the sum of four fixed demo components, each from 0 to 25. Bands are
 |---|---:|---|---|---|---|
 | SYN-2041 · bounded quantity mismatch; booked record designated authoritative for this fictional example | 100 | High | No | Analyst confirms triage | Yes, draft only |
 | SYN-2088 · missing records and unknown cutoff | 15 | Low | Yes | Manual review and cutoff verification | No |
-| SYN-2116 · possible SSI mismatch near cutoff | 75 | Medium | No | Urgent analyst review | Yes, draft only |
+| SYN-2116 · possible SSI mismatch near cutoff; source authority unresolved | 75 | Medium | Yes | P1 plus manual source verification | No |
 | SYN-2190 · missing unique identifier | 75 | Medium | Yes | Manual review | No |
 | SYN-2212 · unsupported exception type | 100 | High | Yes | Manual review, out of scope | No |
 | SYN-2260 · stale source snapshot | 75 | Medium | Yes | Manual review and refresh evidence | No |
