@@ -1,0 +1,47 @@
+flowchart TB
+    LIMIT["MVP: synthetic/manual equities cases; no live bank-system integration; no trade, settlement-instruction, or funds writes; no automated outbound resolution messages"]
+    INPUT["1. Manual case entry or simulated import"] --> GATE{"Deterministic eligibility and required-field checks"}
+    GATE -->|"Eligible equity break"| CASE[("Synthetic case context")]
+    GATE -->|"Missing, invalid, or unsupported"| HOLD["Hold for analyst manual review; record reason"]
+
+    CASE --> ORCH["2. Sequential workflow orchestrator"]
+    ORCH --> EVID["Evidence assistant\nSummarize supplied records; cite sources; surface gaps"]
+    EVID --> CLASS["Classification assistant\nSuggest supported cause; explain evidence; never invent"]
+    CLASS --> POLICY["Deterministic rules\nEvidence-quality score: completeness/source/agreement/freshness\nP1–P4 cutoff priority; exposure/client impact may only raise"]
+    POLICY --> SUFF{"Evidence supported and sufficient?"}
+    SUFF -->|"No: low score, conflict, unsupported cause"| HOLD
+    SUFF -->|"Yes"| REVIEW1["3. Analyst checkpoint 1\nConfirm/correct classification, priority, next step"]
+    REVIEW1 -->|"Hold or investigate"| HOLD
+    REVIEW1 -->|"Confirmed"| DRAFT["Recommendation/draft assistant\nSuggest next step; prepare internal draft only"]
+    DRAFT --> REVIEW2["4. Analyst checkpoint 2\nSelect recipient/channel; review/edit; approve each outbound message"]
+    REVIEW2 -->|"Revise or reject"| DRAFT
+    REVIEW2 -->|"Approved"| HANDOFF["Approved draft returned to analyst\nSending uses analyst's approved process outside MVP"]
+
+    CASE --> TIMER["5. Independent priority/SLA evaluator\nContinuous cutoff clock + staffed response clocks"]
+    TIMER --> OUTBOX["Atomic case/SLA state + event/delivery outbox\nPostgreSQL reference design"]
+    OUTBOX --> WORKER["Outbox worker\nLease fencing; attempt audit; T+1/T+5/T+15 retries\nSimulated adapter only"]
+    WORKER --> WB["Workbench\nAuthoritative acknowledgement in target design\nSimulated preview in MVP"]
+    WORKER --> EMAIL["Secure enterprise email\nKey-event alert only; minimal metadata\nSimulated preview in MVP"]
+    WB -. "Unavailable" .-> OFFLINE["Existing offline contingency\nSLA clocks continue"]
+    EMAIL -. "Both channels exhausted" .-> OFFLINE
+
+    CASE -. "Future source integration" .-> SOURCE["Authoritative operational status source\nTBD; future integration, not in MVP"]
+    SOURCE -.-> VERIFY{"Verified closure gate\nMessage or analyst note alone is not closure"}
+    VERIFY -->|"Authoritative evidence confirmed"| CLOSED["Close case on verified operational status"]
+
+    AUDIT["Audit: inputs/evidence references; agent findings and score; analyst corrections/drafts/approvals; SLA events, delivery attempts, and status changes"]
+    CASE --> AUDIT
+    WORKER --> AUDIT
+    CLOSED --> AUDIT
+    LIMIT -.-> INPUT
+
+    classDef agent fill:#eaf2ff,stroke:#3567a8,color:#17365d,stroke-width:1.5px;
+    classDef rules fill:#e9f7ef,stroke:#26834a,color:#174d2b,stroke-width:1.5px;
+    classDef human fill:#fff3d6,stroke:#c47b00,color:#5c3b00,stroke-width:2px;
+    classDef store fill:#f2edff,stroke:#7251a1,color:#35245a,stroke-width:1.5px;
+    classDef future fill:#f3f3f3,stroke:#777,color:#333,stroke-dasharray:5 5;
+    class ORCH,EVID,CLASS,DRAFT,WORKER agent;
+    class GATE,POLICY,SUFF,TIMER rules;
+    class REVIEW1,REVIEW2,HANDOFF,HOLD human;
+    class CASE,OUTBOX,AUDIT store;
+    class SOURCE,VERIFY,CLOSED,WB,EMAIL,OFFLINE future;
