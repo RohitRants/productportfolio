@@ -45,7 +45,7 @@ Optional settings: `WORKER_COUNT` (default 2), `POLL_SECONDS` (1), `LEASE_SECOND
 ## Checks
 
 ```bash
-python -m unittest discover -s tests -v
+python -m unittest -v test_retry_policy
 python -m py_compile outbox_worker.py
 ```
 
