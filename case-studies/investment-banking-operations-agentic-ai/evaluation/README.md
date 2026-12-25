@@ -29,7 +29,7 @@ The score is the sum of four fixed demo components, each from 0 to 25. Bands are
 
 The scenario specification deliberately covers a supported comparison mismatch, a low-evidence hold, a cutoff-critical case, an eligibility failure, an out-of-scope case, and stale evidence. The intended policy behavior is that each case routes as specified, all arithmetic and bands match, and no hard-stop case is eligible for a draft.
 
-For this six-case specification, the worked checks are: six score calculations; six score-band assignments; four hard-stop overrides; and two cases where a draft may be prepared only after analyst confirmation. These counts describe designed scenarios, not an observed model accuracy, user outcome, or pilot result.
+For this six-case specification, the worked checks are: six score calculations; six score-band assignments; five hard-stop overrides; and one case where a draft may be prepared only after analyst confirmation. These counts describe designed scenarios, not an observed model accuracy, user outcome, or pilot result.
 
 ## Release-blocking conditions for a future real evaluation
 
