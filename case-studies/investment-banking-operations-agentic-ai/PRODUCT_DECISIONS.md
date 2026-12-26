@@ -16,7 +16,7 @@ The operations team lead is a secondary user responsible for queue oversight and
 
 The concept is limited to synthetic equities cases in two exception categories. The walkthrough demonstrates case intake, deterministic field comparison, evidence-quality scoring, a bounded interpretation, analyst triage confirmation or hold, simulated message-draft approval, and closure only after a synthetic authoritative-status event.
 
-The demo has no LLM or API call. Summaries and drafts are fixed synthetic examples. No production data, identity, workbench, email, settlement, matching, or reference-data integration is present. It cannot send messages or change books and records, settlement instructions, or funds.
+The demo has no LLM or API call. Summaries and drafts are fixed synthetic examples. No production data, identity, workbench, secure enterprise email, settlement, matching, or reference-data integration is present. It cannot send messages or change books and records, settlement instructions, or funds.
 
 ## Why use AI in a bounded workflow?
 
