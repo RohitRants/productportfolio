@@ -123,7 +123,7 @@ These criteria describe the synthetic demonstrator and the expected behavior of 
 
 ### AC-15 — Notification dispatch failure
 
-**Given** a workbench or secure-email dispatch attempt fails  
+**Given** a workbench or secure enterprise email dispatch attempt fails 
 **When** the dispatcher records the failure  
 **Then** the delivery state and attempt are auditable  
 **And** retry/fallback follows the configured channel policy  
