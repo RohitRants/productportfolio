@@ -14,7 +14,7 @@ The proposed model role is limited to summarizing visible evidence, explaining a
 
 ## What I chose not to build
 
-- No real trade, settlement, identity, workbench, or email integration.
+- No real trade, settlement, identity, workbench, or secure enterprise email integration.
 - No autonomous change to trade records, settlement instructions, or funds.
 - No automatic selection of recipients, external message dispatch, or case closure.
 - No automated resolution for unsupported, stale, materially conflicting, or out-of-scope cases.
@@ -30,7 +30,7 @@ The proposed model role is limited to summarizing visible evidence, explaining a
 
 ## Measures and guardrails
 
-The proposed primary outcome is median time from detected/received time to authoritative verified closure, reported by exception type and urgency. Supporting measures are analyst active handling time and straight-through resolution under the PRD definition. Establish a comparable baseline and validate timestamps before setting targets.
+The proposed primary outcome is median time from detected/received time to authoritative verified closure, reported by exception type and urgency. Supporting measures are analyst active handling time and the straight-through processing (STP) rate under the PRD definition. STP includes the required analyst triage confirmation and per-message approval; it does not mean “no human touch.” Establish a comparable baseline and validate timestamps before setting targets.
 
 Hard release guards are zero unauthorized outbound messages, zero agent-initiated operational changes, and complete audit records. A faster workflow is not successful if a control guard fails.
 
