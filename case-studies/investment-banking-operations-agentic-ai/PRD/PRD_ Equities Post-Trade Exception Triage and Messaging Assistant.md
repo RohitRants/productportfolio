@@ -67,7 +67,7 @@ The taxonomy is intentionally limited for the MVP. Cases with an unsupported or 
 
 ### Ineligible or deferred cases
 
-A case should not enter normal agent-assisted triage when it is outside the two MVP categories, is not an equity case, lacks a usable reference ID, or lacks required information needed to assess the case safely. Such cases should be visibly held for manual review, with the reason recorded. The exact handling of duplicates, amended trades, cancellations, partial settlements, market holidays, and cutoff exceptions remains open for later validation.
+A case should not enter normal agent-assisted triage when it is outside the two MVP categories, is not an equity case, lacks a usable trade/reference ID, or lacks required information needed to assess the case safely. Such cases should be visibly held for manual review, with the reason recorded. The exact handling of duplicates, amended trades, cancellations, partial settlements, market holidays, and cutoff exceptions remains open for later validation.
 
 ## 4. AI triage logic
 
