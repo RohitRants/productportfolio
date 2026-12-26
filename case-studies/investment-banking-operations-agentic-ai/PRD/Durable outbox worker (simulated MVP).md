@@ -1,6 +1,6 @@
 # Durable outbox worker (simulated MVP)
 
-This reference worker polls the PostgreSQL outbox in `durable-outbox-schema.sql`. It is deliberately **simulated-only**: it does not send email or workbench messages and does not call bank, trade, settlement, or counterparty systems. It demonstrates the lease, retry, fencing, attempt-audit, fallback, and manual-contingency patterns for the interview use case.
+This reference worker polls the PostgreSQL outbox in `durable-outbox-schema.sql`. It is deliberately **simulated-only**: it does not send secure enterprise email or workbench messages and does not call bank, trade, settlement, or counterparty systems. It demonstrates the lease, retry, fencing, attempt-audit, fallback, and manual-contingency patterns for the interview use case.
 
 ## Requirements
 
@@ -25,7 +25,7 @@ Apply the schema before starting the worker. The worker does not create business
 
 - Multiple workers claim due rows using `FOR UPDATE SKIP LOCKED`; a random lease token fences stale workers. The default lease is 30 seconds and renews every 10 seconds.
 - Each delivery gets one initial attempt and retries at T+1, T+5, and T+15 minutes relative to its first attempt. Expired leases are recovered into that same schedule; after the final attempt they become terminal failures.
-- A workbench failure creates or expedites an idempotent secure enterprise email delivery for the same event and recipient. The secure enterprise email is an alert-only fallback, not acknowledgement. A reported workbench-unavailable error durably flags offline contingency; exhaustion of both channels also flags it. An expired lease triggers secure enterprise email fallback, but is not by itself treated as proof that the workbench channel is unavailable..
+- A workbench failure creates or expedites an idempotent secure enterprise email delivery for the same event and recipient. The secure enterprise email is an alert-only fallback, not acknowledgement. A reported workbench-unavailable error durably flags offline contingency; exhaustion of both channels also flags it. An expired lease triggers secure enterprise email fallback, but is not by itself treated as proof that the workbench channel is unavailable.
 - Offline-contingency flags are durable operational markers only. They do not stop or reset SLA clocks, and notification delivery does not constitute human acknowledgement.
 - Attempt history is retained. Delivery is at-least-once: a provider acceptance followed by a worker crash can cause a duplicate on retry. The demo does not claim exactly-once delivery.
 
@@ -49,7 +49,7 @@ python -m unittest -v test_retry_policy
 python -m py_compile outbox_worker.py
 ```
 
-The tests cover retry deadlines and confirm that retry timing is fixed relative to the original attempt, not progressively delayed. A real PostgreSQL integration test was not run as part of this artifact; apply the schema to a disposable database and test crash recovery, concurrency, event cancellation, and provider ambiguity before any production use.
+The unit tests cover retry deadlines, delivery-key behavior, and two mocked workbench-failure routing checks: a workbench failure invokes secure enterprise email fallback, while an unavailable workbench also requests the offline-contingency flag. From this directory, `python -m unittest -v test_retry_policy` passed all six tests during this review; `python -m py_compile outbox_worker.py` also succeeded. These mocks do not verify PostgreSQL persistence, multi-worker concurrency, lease recovery, cancellation, SLA-clock behavior, or provider ambiguity. No PostgreSQL integration test has been run.
 
 ## Production hardening still required
 
